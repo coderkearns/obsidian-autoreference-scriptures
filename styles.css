@@ -1,1 +1,4 @@
-/* filler unneeded styles.css */
+.cm-editor a.scripture-reference {
+	color: var(--link-external-color);
+	text-decoration: var(--link-external-decoration);
+}

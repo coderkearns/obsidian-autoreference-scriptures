@@ -4,7 +4,7 @@ An [Obsidian](https://obsidian.md) plugin that automatically detects scripture r
 
 ## Features
 
-- **Automatic detection** – works in Reading View without any manual action
+- **Automatic detection** – works in Reading View and, on desktop, Live Preview and Source mode
 - **Full and abbreviated forms** – recognizes full names and common abbreviations (e.g. `Gen.`, `1 Ne.`, `D&C`)
 - **Verse ranges and lists** – supports `John 3:16`, `Alma 32:21-43`, and `Matthew 5:3,5,7`
 - **Skips code blocks** – references inside inline code or fenced code blocks are left unchanged
@@ -18,7 +18,7 @@ An [Obsidian](https://obsidian.md) plugin that automatically detects scripture r
 
 ## How it works
 
-When you open a note in Reading View, the plugin scans all rendered text and wraps any detected scripture reference in a clickable link that opens the corresponding chapter or verse on ChurchOfJesusChrist.org in a new tab.
+The plugin displays detected scripture references as links to the corresponding chapter or verse on ChurchOfJesusChrist.org without changing your note. In the desktop editor, Ctrl-click (Windows/Linux) or Cmd-click (macOS) to open a link. On mobile, links appear in Reading View only. Existing links and code are left unchanged.
 
 ## Examples
 
@@ -41,7 +41,7 @@ When you open a note in Reading View, the plugin scans all rendered text and wra
 
 ### Manual installation
 
-1. Download `main.js` and `manifest.json` from the [latest release](https://github.com/coderkearns/obsidian-autoreference-scriptures/releases/latest).
+1. Download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/coderkearns/obsidian-autoreference-scriptures/releases/latest).
 2. Copy those files into your vault at:
    ```
    <vault>/.obsidian/plugins/obsidian-autoreference-scriptures/
@@ -54,6 +54,7 @@ When you open a note in Reading View, the plugin scans all rendered text and wra
 npm install       # install dependencies
 npm run dev       # watch mode — rebuilds automatically on save
 npm run build     # type-check + production bundle
+npm test          # editor reference tests
 npm run lint      # run ESLint
 ```
 
@@ -62,7 +63,7 @@ npm run lint      # run ESLint
 1. Update `minAppVersion` in `manifest.json` if you are using newer Obsidian APIs.
 2. Run `npm version patch` (or `minor` / `major`) — this bumps the version in `manifest.json`, `package.json`, and `versions.json` automatically.
 3. Create a GitHub release using the version number as the tag (no `v` prefix).
-4. Attach `main.js` and `manifest.json` as binary assets.
+4. Attach `main.js`, `manifest.json`, and `styles.css` as binary assets.
 
 ## License
 

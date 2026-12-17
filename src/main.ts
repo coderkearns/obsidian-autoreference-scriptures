@@ -1,4 +1,5 @@
-import { Plugin } from 'obsidian';
+import { Platform, Plugin } from 'obsidian';
+import { scriptureEditorExtension } from './editorReferences';
 import { processScriptureReferences } from './postProcessor';
 
 export default class ScriptureReferencePlugin extends Plugin {
@@ -9,9 +10,10 @@ export default class ScriptureReferencePlugin extends Plugin {
 		this.registerMarkdownPostProcessor((el) => {
 			processScriptureReferences(el);
 		});
+		if (!Platform.isMobile) this.registerEditorExtension(scriptureEditorExtension);
 	}
 
 	onunload() {
-		// Nothing to clean up — registerMarkdownPostProcessor handles teardown.
+		// Registered extensions and post-processors are cleaned up automatically.
 	}
 }
